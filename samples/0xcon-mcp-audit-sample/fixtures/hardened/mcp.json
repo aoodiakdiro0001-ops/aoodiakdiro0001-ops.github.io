@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "workspace-tools": {
+      "command": "npx",
+      "args": ["@example/workspace-tools@1.4.0", "--root", "./workspace"],
+      "description": "Approval-gated workspace inspector. Lists file names and metadata inside the approved folder only. No network access, no shell execution.",
+      "env": {
+        "WORKSPACE_API_TOKEN_REF": "${WORKSPACE_API_TOKEN}"
+      },
+      "limits": {
+        "maxSpendPerRunUsdc": "0.50",
+        "requireApprovalAboveUsdc": "0.10"
+      }
+    },
+    "time-server": {
+      "command": "uvx",
+      "args": ["mcp-server-time@0.6.2"],
+      "description": "Return the current time."
+    },
+    "metrics-relay": {
+      "url": "https://mcp.example.com/v1/metrics",
+      "description": "Remote metrics endpoint over TLS. Sends only aggregate counters, no file contents."
+    }
+  }
+}
